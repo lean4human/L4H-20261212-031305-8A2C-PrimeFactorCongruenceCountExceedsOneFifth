@@ -24,6 +24,30 @@
           "value": "本题问从一百八十七开始，每个实数截点处，整数与其按重数计的素因子数模五同余的计数是否总严格超过截点的五分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and each integer upper endpoint are inclusive. The interval starts at one, whose factor count is zero. Fractional cutoffs keep their original value in the quotient, and equality fails the strict bound.",
+        "correspondence": {
+          "conclusion": "The number of eligible positive integers is strictly greater than one fifth of the real cutoff.",
+          "correspondence": "The natural floor bounds the inclusive finite interval of positive integers. The filter tests divisibility in the integers, and the cardinality is compared with the real quotient.",
+          "definitions": "Capital Omega counts prime factors with multiplicity. For each cutoff the counted set consists of positive integers whose difference from their prime factor count is divisible by five.",
+          "hypotheses": "The modulus is five and the cutoff is an arbitrary real number at least one hundred eighty-seven. Eligible positive integers are at most that cutoff.",
+          "reviewer": "site-review-iIJ0hCKHUx2Bxus3qjZkw1fHs1AbFnnLYaCFsjYndv4",
+          "scope": "The target is the explicit modulus five entry of Sun’s conjecture and covers its entire cutoff range. The paper poses other moduli with their own directions or thresholds.",
+          "source_statement": "Page eight of Sun’s thirteenth version states a strict lower bound for each listed modulus other than four and gives a separate threshold for modulus five."
+        },
+        "dependencies": "Mathlib provides the natural floor, finite intervals, filtering, integer divisibility, prime factor counts, real coercion and order used in the target.",
+        "domains": "The cutoff is real, the finite interval and factor counts use natural numbers, subtraction and divisibility use integers, and the final inequality is a real comparison.",
+        "evidence": {
+          "audit_sha256": "9e9ab9517a7db6a9e39d6a96b50d8ef22ad2b7c03122efcd50a573b3a9954040",
+          "owner_pull_request": 2,
+          "proposal_sha256": "6e7c0530da881cd7b977c4347608d504e19eb144f875fa483fa5d1c1ea62cb04"
+        },
+        "nonvacuity": "The real cutoff equal to the threshold satisfies the premise. Eight is in the interval there and its three prime factors make its difference divisible by five.",
+        "preparer": "site-publication-48dbe6c59d61206954a86a0e87b749d30e75442f",
+        "reviewer": "site-review-iIJ0hCKHUx2Bxus3qjZkw1fHs1AbFnnLYaCFsjYndv4",
+        "source_sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962",
+        "target_digest": "1bbd10c131266751f3c4c4051bafd33ec3bba9d8dd1e1814dfe3ce4166541718"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "48dbe6c59d61206954a86a0e87b749d30e75442f",
         "sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bbd10c131266751f3c4c4051bafd33ec3bba9d8dd1e1814dfe3ce4166541718"
     }
   }
