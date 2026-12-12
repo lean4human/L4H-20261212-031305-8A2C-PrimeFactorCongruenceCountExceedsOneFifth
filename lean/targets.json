@@ -31,11 +31,11 @@
         "locator": "Page eight of the author’s thirteenth version, Conjecture One dot Two, the strict lower bound for modulus five.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the modulus five inequality and gave the threshold of one hundred eighty-seven in Conjecture One dot Two. He describes the conjecture as based on computation. The version gives no upper endpoint for his modulus five computation.",
-        "revision": "e7d03656c5e9249c73b6d095a414aa656411be2f",
-        "sha256": "989d873a6f422195487c85ad659a30496faf8c0fb420fd376459e1b4fa03b7bb"
+        "revision": "48dbe6c59d61206954a86a0e87b749d30e75442f",
+        "sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962"
       },
       "state": "preparing",
-      "target_digest": "37305ec6c756d774cffa72e3a4924bf891d29aefe9097294276ef852704ff57a"
+      "target_digest": "1bbd10c131266751f3c4c4051bafd33ec3bba9d8dd1e1814dfe3ce4166541718"
     }
   }
 }
