@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is in the interval, has empty prime factorization and yields zero for capital Omega. Its difference of one fails divisibility by five.",
+      "clause": "prime-factors-with-multiplicity",
+      "conclusion": "The factor count enters the subtraction for each candidate and determines whether that candidate satisfies the congruence.",
+      "definitions": "ArithmeticFunction.cardFactors counts the factors in the natural number factorization with multiplicity, matching Sun’s capital Omega.",
+      "dependencies": "The target uses the Mathlib arithmetic function for prime factor counts, coerced from a natural number into an integer at subtraction.",
+      "hypotheses": "The input to the factor count is a positive natural number because the interval starts at one and includes only numbers up to the floor.",
+      "nonvacuity": "Eight is in range at every admissible cutoff and its three copies of two give it a prime factor count of three.",
+      "quantifiers": "For each admissible real cutoff, the filter evaluates the prime factor count at each positive natural number in its finite interval.",
+      "scope_and_credit": "Sun defines capital Omega on pages one and two of version thirteen and uses that multiplicity convention in his conjecture on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise holds at the threshold itself and allows every larger fractional cutoff. A fractional cutoff admits the same candidates as its floor.",
+      "clause": "cutoff-and-lower-endpoint",
+      "conclusion": "Every admissible cutoff has its own inequality comparing the filtered count to one fifth of that cutoff.",
+      "definitions": "The real number is the cutoff in the source, with its natural floor used to enumerate positive integer candidates.",
+      "dependencies": "The binder and order are over the Mathlib reals. Lean types the threshold numeral as a real number.",
+      "hypotheses": "The real comparison in the premise is inclusive at one hundred eighty-seven, the explicit threshold that Sun lists for modulus five.",
+      "nonvacuity": "The premise has an instance at the real number one hundred eighty-seven and also applies to unboundedly many larger cutoffs.",
+      "quantifiers": "The Lean binder ranges over every real cutoff and the implication gives the strict lower bound for each cutoff satisfying the premise.",
+      "scope_and_credit": "The threshold belongs to Sun’s explicit modulus five entry on page eight. His preceding paragraph describes the conjecture as based on computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded. One is considered with zero prime factors and fails the filter. A positive integer equal to the cutoff is considered by the inclusive interval.",
+      "clause": "positive-congruent-integers",
+      "conclusion": "After filtering, the cardinality counts each eligible positive integer once, precisely when its difference with its prime factor count is divisible by five.",
+      "definitions": "The interval ends at the inclusive natural floor and the filter uses integer divisibility of the integer difference by five.",
+      "dependencies": "Filtering the closed interval uses a natural number predicate binder. The subtraction and divisibility operate on integers after coercion from natural numbers.",
+      "hypotheses": "Since each admissible cutoff is positive, a positive natural number is at most the real cutoff exactly when it is at most the natural floor.",
+      "nonvacuity": "Eight qualifies at the smallest admissible cutoff because its prime factor count is three and the resulting difference is five.",
+      "quantifiers": "For each admissible cutoff the finite interval supplies precisely the positive integers at most that cutoff, and the filter tests each one.",
+      "scope_and_credit": "Sun writes divisibility by the modulus of the difference between the integer and capital Omega. The entry with modulus five fixes this instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with one fifth of the cutoff fails the strict conclusion. At fractional cutoffs the finite count stays constant until the next integer while the quotient varies.",
+      "clause": "strict-bound-over-the-reals",
+      "conclusion": "The Lean less-than comparison puts the quotient on the left and the filtered cardinality on the right, expressing Sun’s strict greater-than bound.",
+      "definitions": "The cardinality is first a natural number and is then read as a real number. The quotient of the cutoff by five is a real quotient.",
+      "dependencies": "The expression uses Mathlib finite set cardinality and ordinary real coercion, division and strict order.",
+      "hypotheses": "The cutoff retains its real value in the quotient and the fixed denominator is the positive number five specified by the modulus.",
+      "nonvacuity": "The premise admits the threshold and all larger fractional cutoffs. Each comparison involves a finite count and a real quotient at that cutoff.",
+      "quantifiers": "The strict comparison lies inside the universal implication and holds at each real cutoff at or above the threshold if the conjecture is true.",
+      "scope_and_credit": "The direction and denominator are from the modulus five part of Sun’s Conjecture One dot Two. The separately stated modulus four clause uses a strict upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e7c0530da881cd7b977c4347608d504e19eb144f875fa483fa5d1c1ea62cb04",
+  "repository": "lean4human/L4H-20261212-031305-8A2C-PrimeFactorCongruenceCountExceedsOneFifth",
+  "reviewer_operation": "site-review-iIJ0hCKHUx2Bxus3qjZkw1fHs1AbFnnLYaCFsjYndv4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun defines capital Omega as the prime factor count with multiplicity on pages one and two of the thirteenth version of On a pair of zeta functions. On page eight, Conjecture One dot Two includes modulus five in the strict lower bound family and sets its threshold at one hundred eighty-seven. The frozen target represents each real cutoff at or above that threshold, counts the positive integers at or below it that pass the integer divisibility test, and compares the resulting count strictly with one fifth of the real cutoff. The other moduli have individually specified thresholds or directions. The question for modulus nineteen and the general question about eventual strict bias have distinct scopes.",
+  "source_digest": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962",
+  "target_id": "proposition"
+}
