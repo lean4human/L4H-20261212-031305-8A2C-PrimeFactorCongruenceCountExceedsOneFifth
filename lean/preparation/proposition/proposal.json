@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $k$, let $\\Omega(k)$ be its number of prime factors counted with multiplicity.",
+      "id": "prime-factors-with-multiplicity",
+      "lean_fragment": "ArithmeticFunction.cardFactors k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every real number $x\\ge 187$?",
+      "id": "cutoff-and-lower-endpoint",
+      "lean_fragment": "∀ x : ℝ, (187 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+      "id": "positive-congruent-integers",
+      "lean_fragment": "let matching := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun (k : ℕ) =>\n      (5 : ℤ) ∣ ((k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+      "id": "strict-bound-over-the-reals",
+      "lean_fragment": "x / 5 < (matching.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-48dbe6c59d61206954a86a0e87b749d30e75442f",
+  "reading": {
+    "en": {
+      "contribution": "The statement counts prime factors with multiplicity, uses integer divisibility to select the positive integers through each cutoff and compares the count strictly with one fifth of that real cutoff.",
+      "credit": "Zhi-Wei Sun proposed the modulus five bound and its threshold in Conjecture One dot Two on page eight of the thirteenth version of On a pair of zeta functions. He describes the conjecture as based on computation.",
+      "motivation": "Sun asks whether, at every real cutoff starting at one hundred eighty-seven, the number of positive integers no greater than that cutoff that agree modulo five with their prime factor counts always exceeds one fifth of the cutoff.",
+      "statement": "For a positive integer $k$, let $\\Omega(k)$ be its number of prime factors counted with multiplicity. Does the following inequality hold for every real number $x\\ge 187$?\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+      "title": "Sun’s conjecture on the prime factor count congruence modulo five"
+    },
+    "zh": {
+      "contribution": "形式化陈述按重数计素因子，在不超过截点的正整数中用整数整除条件筛选，并将筛选后的个数与实数截点的五分之一作严格比较。",
+      "credit": "孙智伟在《一对泽塔函数》第十三版第八页的猜想一点二中提出模五计数下界，给出一百八十七这一阈值，并说明猜想以计算为依据。",
+      "motivation": "孙智伟问，对从一百八十七起的每个实数截点，不超过截点且与自身素因子数模五同余的正整数个数，是否总严格超过截点的五分之一。",
+      "statement": "对正整数 $k$，记 $\\Omega(k)$ 为 $k$ 的素因子数，按重数计。对每个实数 $x\\ge 187$，下列不等式是否都成立？\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+      "title": "孙智伟关于素因子数模五同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031305-8A2C-PrimeFactorCongruenceCountExceedsOneFifth",
+  "review_scope": {
+    "boundary_cases": "The threshold and each integer upper endpoint are inclusive. The interval starts at one, whose factor count is zero. Fractional cutoffs keep their original value in the quotient, and equality fails the strict bound.",
+    "correspondence": {
+      "conclusion": "The number of eligible positive integers is strictly greater than one fifth of the real cutoff.",
+      "correspondence": "The natural floor bounds the inclusive finite interval of positive integers. The filter tests divisibility in the integers, and the cardinality is compared with the real quotient.",
+      "definitions": "Capital Omega counts prime factors with multiplicity. For each cutoff the counted set consists of positive integers whose difference from their prime factor count is divisible by five.",
+      "hypotheses": "The modulus is five and the cutoff is an arbitrary real number at least one hundred eighty-seven. Eligible positive integers are at most that cutoff.",
+      "reviewer": "site-review-iIJ0hCKHUx2Bxus3qjZkw1fHs1AbFnnLYaCFsjYndv4",
+      "scope": "The target is the explicit modulus five entry of Sun’s conjecture and covers its entire cutoff range. The paper poses other moduli with their own directions or thresholds.",
+      "source_statement": "Page eight of Sun’s thirteenth version states a strict lower bound for each listed modulus other than four and gives a separate threshold for modulus five."
+    },
+    "dependencies": "Mathlib provides the natural floor, finite intervals, filtering, integer divisibility, prime factor counts, real coercion and order used in the target.",
+    "domains": "The cutoff is real, the finite interval and factor counts use natural numbers, subtraction and divisibility use integers, and the final inequality is a real comparison.",
+    "nonvacuity": "The real cutoff equal to the threshold satisfies the premise. Eight is in the interval there and its three prime factors make its difference divisible by five.",
+    "preparer": "site-publication-48dbe6c59d61206954a86a0e87b749d30e75442f",
+    "reviewer": "site-review-iIJ0hCKHUx2Bxus3qjZkw1fHs1AbFnnLYaCFsjYndv4",
+    "source_sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962",
+    "target_digest": "1bbd10c131266751f3c4c4051bafd33ec3bba9d8dd1e1814dfe3ce4166541718"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight of the author’s thirteenth version, Conjecture One dot Two, the strict lower bound for modulus five.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the modulus five inequality and gave the threshold of one hundred eighty-seven in Conjecture One dot Two. He describes the conjecture as based on computation. The version gives no upper endpoint for his modulus five computation.",
+    "revision": "48dbe6c59d61206954a86a0e87b749d30e75442f",
+    "sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962"
+  },
+  "source_digest": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962",
+  "sources": {
+    "README.md": {
+      "sha256": "50666da69388b1af84b79297277a65e0006d125f2c98d2a27edd185d475fa962"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (187 : ℝ) ≤ x →\n    let matching := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun (k : ℕ) =>\n      (5 : ℤ) ∣ ((k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 5 < (matching.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "1bbd10c131266751f3c4c4051bafd33ec3bba9d8dd1e1814dfe3ce4166541718"
+  },
+  "target_id": "proposition"
+}
