@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031305-8A2C-PrimeFactorCongruenceCountExceedsOneFifth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $\\Omega(k)$ be its number of prime factors counted with multiplicity. Does the following inequality hold for every real number $x\\ge 187$?\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+          "title": "Sun’s conjecture on the prime factor count congruence modulo five",
+          "value": "The conjecture asks whether the count of integers whose prime factor multiplicity agrees with the integer modulo five always lies strictly above one fifth of the real cutoff once the cutoff reaches one hundred eighty-seven."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，记 $\\Omega(k)$ 为 $k$ 的素因子数，按重数计。对每个实数 $x\\ge 187$，下列不等式是否都成立？\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\; 5\\mid(k-\\Omega(k))\\}>\\frac{x}{5}.$$",
+          "title": "孙智伟关于素因子数模五同余计数的猜想",
+          "value": "本题问从一百八十七开始，每个实数截点处，整数与其按重数计的素因子数模五同余的计数是否总严格超过截点的五分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight of the author’s thirteenth version, Conjecture One dot Two, the strict lower bound for modulus five.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the modulus five inequality and gave the threshold of one hundred eighty-seven in Conjecture One dot Two. He describes the conjecture as based on computation. The version gives no upper endpoint for his modulus five computation.",
+        "revision": "e7d03656c5e9249c73b6d095a414aa656411be2f",
+        "sha256": "989d873a6f422195487c85ad659a30496faf8c0fb420fd376459e1b4fa03b7bb"
+      },
+      "state": "preparing",
+      "target_digest": "37305ec6c756d774cffa72e3a4924bf891d29aefe9097294276ef852704ff57a"
+    }
+  }
 }
